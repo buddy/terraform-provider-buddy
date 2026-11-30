@@ -149,16 +149,25 @@ func (r *variableResourceModel) applyCommonOps(ctx context.Context, ops *buddy.V
 		pips, d := util.VariableAllowedPipelinesModelToApi(ctx, &r.AllowedPipeline)
 		diags.Append(d...)
 		ops.AllowedPipelines = pips
+	} else {
+		// an omitted list keeps its rules, so a removed block has to be sent as empty
+		ops.AllowedPipelines = &[]*buddy.VariableAllowedPipeline{}
 	}
 	if !r.AllowedSandboxes.IsNull() && !r.AllowedSandboxes.IsUnknown() {
 		sbs, d := util.VariableAllowedSandboxesModelToApi(ctx, &r.AllowedSandboxes)
 		diags.Append(d...)
 		ops.AllowedSandboxes = sbs
+	} else {
+		// an omitted list keeps its rules, so a removed block has to be sent as empty
+		ops.AllowedSandboxes = &[]*buddy.VariableAllowedSandbox{}
 	}
 	if !r.AllowedEnvironments.IsNull() && !r.AllowedEnvironments.IsUnknown() {
 		envs, d := util.VariableAllowedEnvironmentsModelToApi(ctx, &r.AllowedEnvironments)
 		diags.Append(d...)
 		ops.AllowedEnvironments = envs
+	} else {
+		// an omitted list keeps its rules, so a removed block has to be sent as empty
+		ops.AllowedEnvironments = &[]*buddy.VariableAllowedEnvironment{}
 	}
 	return diags
 }
