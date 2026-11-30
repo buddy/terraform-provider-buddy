@@ -1,3 +1,6 @@
+# Release v1.60.1 (2026-11-30)
+* `buddy_variable`, `buddy_variable_ssh_key`: removing all `allowed_pipeline`, `allowed_sandboxes` or `allowed_environments` blocks from the configuration removes those rules again. The API now keeps a rule list that is left out of an update, so the apply failed with "Provider produced inconsistent result after apply" - the provider sends an empty list instead
+
 # Release v1.60.0 (2026-11-20)
 * Bump api-go-sdk to v1.60.0
 * New resource `buddy_ruleset`: a ruleset that protects branches and tags of a project (`refs`, 1-20 patterns with the syntax of refs in pipelines, `:default` for the default branch). Rules: `required_pipelines`, `required_unit_tests_suites`, `required_visual_tests_suites` (identifiers, each must mark commits with its status), `require_up_to_date`, `require_pull_request`, `block_force_push`, `restrict_deletion`, `restrict_creation`, `restrict_update`. Bypass: `bypass_admins`, `bypass_others` and `bypass_user` / `bypass_group` blocks (`ALLOWED` / `DENIED`). Also `name`, `note`, `agent_note`, `disabled` and the computed `missing_sources`. Project rulesets only, workspace administrators and project managers only, token scopes `RULESET_READ` and `RULESET_MANAGE`. Import with `domain:project_name:ruleset_id`
